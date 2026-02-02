@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friends?</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd1dc, #e0f7fa);
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+}
+
+.box {
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    position: relative;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+img {
+    width: 70%;
+    max-width: 200px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+h1 {
+    font-size: 18px;
+    margin: 15px 0 25px;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 10px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #4caf50;
+    color: white;
+}
+
+#yes:active {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ff5252;
+    color: white;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+/* floating emojis */
+.emoji {
+    position: absolute;
+    bottom: -40px;
+    font-size: 26px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <img src="friends.png" alt="Friends">
+
+    <h1 id="text">
+        Will you choose (unhealthy food + me 🥳) over healthy food 🥴?
+    </h1>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const text = document.getElementById("text");
+const sound = document.getElementById("sound");
+const box = document.querySelector(".buttons");
+
+// Works for BOTH mouse & touch
+function moveNoButton() {
+    const maxX = box.clientWidth - noBtn.offsetWidth;
+    const maxY = box.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+    noBtn.style.animation = "shake 0.3s";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+// YES click magic
+yesBtn.addEventListener("click", () => {
+    sound.play();
+    text.innerText = "Yay! Best Friends Forever 🤝💖";
+    launchEmojis();
+});
+
+// floating emojis
+function launchEmojis() {
+    for (let i = 0; i < 18; i++) {
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.innerText = ["💖","🤝","😊","🌈","✨"][Math.floor(Math.random()*5)];
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
